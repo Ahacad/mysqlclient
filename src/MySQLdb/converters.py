@@ -100,7 +100,7 @@ def Decimal2Literal(o, d):
 
 
 def array2Str(o, d):
-    return Thing2Literal(o.tostring(), d)
+    return Thing2Literal(o.tobytes(), d)
 
 
 # bytes or str regarding to BINARY_FLAG.

@@ -1,7 +1,10 @@
+from array import array
+
 import pytest
 
 from MySQLdb import _mysql
 from MySQLdb.connections import Connection
+from MySQLdb.converters import array2Str, conversions
 
 
 @pytest.mark.parametrize("data", [b"", b"a'\x00\\\xffb"])
@@ -13,6 +16,12 @@ def test_string_literal_bytearray(data):
     expected = _mysql.string_literal(data)
     assert _mysql.string_literal(bytearray(data)) == expected
     assert _mysql.string_literal(Subclass(data)) == expected
+
+
+def test_array_literal():
+    data = b"a'\x00\\\xffb"
+    # array.tostring() was removed in Python 3.9
+    assert array2Str(array("B", data), conversions) == _mysql.string_literal(data)
 
 
 def test_result_type():
